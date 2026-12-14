@@ -2,7 +2,21 @@
 
 [deadman](https://github.com/upa/deadman) の Go 移植版。既存の deadman.conf をそのまま使えます。画面のバージョン表記は元版に合わせています。
 
-## 起動
+## Linux amd64 版
+
+[Releases](https://github.com/koshoji/deadman-go/releases) から最新版を空のディレクトリにダウンロードして起動します。展開時に同名の設定ファイルを上書きするため、既存の設定は別の場所に保管してください。
+
+```sh
+base=https://github.com/koshoji/deadman-go/releases/latest/download
+curl -fLO "$base/deadman-go-linux-amd64.tar.gz"
+curl -fLO "$base/SHA256SUMS"
+sha256sum -c SHA256SUMS && tar -xzf deadman-go-linux-amd64.tar.gz
+./deadman deadman.conf
+```
+
+実行には監視方式に応じて ping などの外部コマンドが必要です。
+
+## ソースから起動
 
 Go 1.24 以降と UTF-8 対応端末を使用します。Python は不要です。
 
@@ -56,6 +70,15 @@ go vet ./...
 ```
 
 端末シミュレーション、ローカル HTTP/HTTPS サーバー、外部コマンドのスタブを使います。
+
+## リリース手順
+
+main への push でテストと Linux amd64 版のビルドを行います。リリースするコミットに次の形式でタグを付けて push すると、同じ検証を通過したアーカイブと SHA-256 チェックサムを GitHub Releases に公開します。
+
+```sh
+git tag v1.2.3
+git push origin v1.2.3
+```
 
 ## License
 
